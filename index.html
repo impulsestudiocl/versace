@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VERSACE — Eros · Concepto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#03191a;--glow:#19c2b8;--gold:#d8b46a;--ink:#f3efe6;--ease:cubic-bezier(.7,0,.2,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden;transition:background 1.2s var(--ease)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{user-select:none;-webkit-user-drag:none}
+
+/* loader */
+#loader{position:fixed;inset:0;background:#000;z-index:100;display:grid;place-items:center;text-align:center;transition:clip-path 1.2s var(--ease)}
+#loader.out{clip-path:inset(0 0 100% 0)}
+#loader .word{font-family:Cinzel;letter-spacing:.6em;font-size:clamp(20px,3vw,34px);color:var(--gold)}
+#loader .bar{width:200px;height:1px;background:#222;margin:22px auto 12px;overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+#loader .pct{font-size:12px;letter-spacing:.3em;color:#bbb}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:24px 4vw;mix-blend-mode:difference}
+nav .logo{font-family:Cinzel;font-weight:800;letter-spacing:.4em;font-size:15px}
+nav ul{display:flex;gap:32px;list-style:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+nav a{color:#fff;text-decoration:none;opacity:.85}
+nav a:hover{opacity:1}
+.btn{display:inline-block;padding:14px 30px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-size:12px;letter-spacing:.25em;text-transform:uppercase;background:none;cursor:pointer;transition:.4s}
+.btn:hover,.btn.fill{background:var(--gold);color:#000}
+@media(max-width:760px){nav ul{display:none}}
+
+.bottle{display:block;width:min(380px,62vw);height:auto;-webkit-box-reflect:below -4% linear-gradient(transparent 70%,rgba(255,255,255,.16))}
+
+/* hero */
+.hero{height:100vh;position:relative;display:grid;place-items:center;overflow:hidden}
+#dust{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero .halo{position:absolute;width:75vmin;height:75vmin;border-radius:50%;background:radial-gradient(circle,var(--glow) 0%,transparent 65%);opacity:.4;filter:blur(30px)}
+.hero .giant{position:absolute;font-family:Cinzel;font-weight:800;font-size:clamp(120px,30vw,460px);line-height:1;display:flex;user-select:none}
+.hero .giant span{display:inline-block;background:linear-gradient(180deg,var(--ink) 20%,transparent 95%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  transform:translateY(110%) rotate(8deg);opacity:0;transition:1.3s var(--ease)}
+body.ready .hero .giant span{transform:none;opacity:.9}
+.hero .stage3d{position:relative;z-index:2;cursor:grab;touch-action:pan-y;transition:transform .3s ease-out}
+.hero .stage3d:active{cursor:grabbing}
+.hero .caption{position:absolute;bottom:6vh;left:4vw;right:4vw;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;z-index:3}
+.hero .caption p{max-width:320px;font-size:14px;line-height:1.7;opacity:.85}
+.hint{font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.75;display:flex;align-items:center;gap:10px}
+.hint i{width:34px;height:1px;background:currentColor;animation:hint 2s ease-in-out infinite}
+@keyframes hint{50%{transform:scaleX(.3)}}
+.reveal-up{opacity:0;transform:translateY(60px);transition:1.4s var(--ease)}
+body.ready .reveal-up{opacity:1;transform:none}
+body.ready .d1{transition-delay:.3s} body.ready .d2{transition-delay:.6s} body.ready .d3{transition-delay:.8s}
+
+/* notes: scroll-scrubbed 360 */
+.notes{height:450vh;position:relative}
+.notes .stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 6vw;overflow:hidden}
+.notes .ring{position:absolute;left:50%;top:50%;width:min(70vmin,620px);aspect-ratio:1;translate:-50% -50%;border:1px solid rgba(216,180,106,.25);border-radius:50%}
+.notes .ring::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--gold);top:-5px;left:calc(50% - 5px)}
+.notes .stage .bottle{width:min(320px,48vw)}
+.note{position:absolute;opacity:0;transform:translateY(40px);transition:.9s var(--ease);max-width:340px}
+.note.on{opacity:1;transform:none}
+.k{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold)}
+.note h3{font-family:Cinzel;font-size:clamp(36px,5vw,64px);font-weight:600;margin:10px 0 14px;line-height:1}
+.note p{font-size:15px;line-height:1.7;opacity:.85}
+.notes .left,.notes .right{position:relative;height:100%;display:flex;align-items:center}
+.left .note{left:0} .right .note{right:0;text-align:right}
+.deg{position:absolute;bottom:6vh;left:50%;translate:-50% 0;font-size:12px;letter-spacing:.3em;color:var(--gold)}
+@media(max-width:760px){.notes .stage{grid-template-columns:1fr}.notes .left,.notes .right{position:absolute;inset:0;padding:0 6vw}.left .note{top:10vh}.right .note{bottom:12vh;top:auto}.left .note,.right .note{position:absolute}.notes .stage .bottle{opacity:.55;margin:auto}}
+
+/* stats */
+.stats{padding:20vh 6vw;display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}
+.stat .n{font-weight:800;font-size:clamp(70px,11vw,170px);line-height:.9;letter-spacing:-.05em;color:var(--ink)}
+.stat .n small{font-size:.28em;letter-spacing:0;margin-left:6px;color:var(--gold)}
+.stat h4{font-size:22px;font-weight:600;margin:16px 0 8px}
+.stat p{font-size:14px;opacity:.8;line-height:1.6}
+.io{opacity:0;transform:translateY(50px);transition:1.2s var(--ease)}
+.io.in{opacity:1;transform:none}
+.stat:nth-child(2){transition-delay:.15s}.stat:nth-child(3){transition-delay:.3s}
+@media(max-width:760px){.stats{grid-template-columns:1fr;gap:12vh}}
+
+.marquee{overflow:hidden;border-block:1px solid rgba(216,180,106,.3);padding:26px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 30s linear infinite;font-family:Cinzel;font-size:clamp(28px,4vw,54px);letter-spacing:.1em}
+.marquee span{color:var(--gold);margin:0 .6em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* detail zoom */
+.detail{height:220vh;position:relative}
+.detail .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.detail img{width:min(380px,62vw);will-change:transform}
+.detail .copy{position:absolute;left:6vw;bottom:10vh;max-width:420px}
+.detail h2{font-family:Cinzel;font-size:clamp(36px,5vw,72px);font-weight:600;line-height:1;margin:12px 0 16px}
+.detail p{opacity:.85;line-height:1.7}
+
+/* collection */
+.collection{min-height:100vh;position:relative;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:14vh 6vw;gap:4vw;overflow:hidden}
+.collection .bigname{position:absolute;left:0;right:0;bottom:-3vw;text-align:center;font-family:Cinzel;font-weight:800;font-size:clamp(70px,14vw,240px);opacity:.07;white-space:nowrap}
+.collection h2{font-family:Cinzel;font-size:clamp(44px,6.5vw,100px);line-height:.95;font-weight:600;margin:18px 0 22px}
+.collection .desc{max-width:440px;font-size:16px;line-height:1.75;opacity:.85;min-height:84px}
+.swatches{display:flex;gap:14px;margin:38px 0 40px;flex-wrap:wrap}
+.swatch{background:none;border:1px solid rgba(255,255,255,.25);color:var(--ink);padding:12px 16px 12px 12px;display:flex;align-items:center;gap:10px;cursor:pointer;font:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;transition:.3s}
+.swatch i{width:22px;height:22px;border-radius:50%}
+.swatch[aria-pressed=true]{border-color:var(--gold);background:rgba(216,180,106,.14)}
+.collection .show{display:grid;place-items:center;position:relative}
+.collection .show .halo{position:absolute;width:60vmin;height:60vmin;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);opacity:.45;filter:blur(30px);transition:background 1.2s}
+.collection .show .bottle{position:relative;transition:transform .9s var(--ease),opacity .45s}
+.collection .show .bottle.swap{transform:translateY(40px) rotate(10deg) scale(.9);opacity:0}
+.price{font-size:13px;letter-spacing:.2em;opacity:.8;margin-left:20px}
+@media(max-width:860px){.collection{grid-template-columns:1fr}.collection .show{order:-1}}
+
+.finale{height:100vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+.finale h2{font-family:Cinzel;font-weight:600;font-size:clamp(46px,8vw,130px);line-height:1}
+.finale h2 em{font-style:normal;color:var(--gold)}
+.finale p{margin:24px auto 40px;max-width:460px;opacity:.85;line-height:1.7}
+footer{padding:40px 6vw;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.6;border-top:1px solid rgba(255,255,255,.08);flex-wrap:wrap;gap:12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="loader"><div><div class="word">VERSACE</div><div class="bar"><i id="lbar"></i></div><div class="pct" id="lpct">0%</div></div></div>
+
+<nav>
+  <div class="logo">VERSACE</div>
+  <ul><li><a href="#notas">Notas</a></li><li><a href="#detalle">Frasco</a></li><li><a href="#coleccion">Colección</a></li></ul>
+  <a class="btn" href="#comprar" style="padding:10px 20px;border-color:#fff;color:#fff">Bolsa (0)</a>
+</nav>
+
+<header class="hero">
+  <div class="halo"></div>
+  <canvas id="dust"></canvas>
+  <div class="giant" aria-label="EROS"><span>E</span><span>R</span><span>O</span><span>S</span></div>
+  <div class="stage3d reveal-up d1" id="hero3d"><img class="bottle" id="heroImg" src="assets/eros_01.webp" alt="Frasco Versace Eros Eau de Parfum en 3D" width="600" height="860"></div>
+  <div class="caption">
+    <p class="reveal-up d2">Eau de Parfum para quien no pide permiso. Menta helada, vainilla y el pulso de un dios.</p>
+    <div class="hint reveal-up d3"><i></i>Arrastra para girar</div>
+  </div>
+</header>
+
+<section class="notes" id="notas">
+  <div class="stage">
+    <div class="ring" id="ring"></div>
+    <div class="left">
+      <div class="note" data-i="0"><div class="k">01 — Salida</div><h3>Menta<br>helada</h3><p>Hojas de menta, manzana verde y limón italiano. Un golpe fresco que abre la noche.</p></div>
+      <div class="note" data-i="2"><div class="k">03 — Fondo</div><h3>Vainilla<br>& cedro</h3><p>Vainilla, vetiver y musgo de roble. La estela que se queda cuando te vas.</p></div>
+    </div>
+    <img class="bottle" id="spinImg" src="assets/eros_01.webp" alt="" width="600" height="860">
+    <div class="right">
+      <div class="note" data-i="1"><div class="k">02 — Corazón</div><h3>Haba<br>tonka</h3><p>Tonka, ambroxan y geranio. Calidez magnética, sensual y segura.</p></div>
+      <div class="note" data-i="3"><div class="k">04 — Leyenda</div><h3>Pura<br>mitología</h3><p>Inspirado en Eros, dios griego del deseo. Hecho para ser recordado.</p></div>
+    </div>
+    <div class="deg" id="deg">0°</div>
+  </div>
+</section>
+
+<div class="marquee"><div>
+  DESEO <span>✦</span> PODER <span>✦</span> PASIÓN <span>✦</span> MITO <span>✦</span> DESEO <span>✦</span> PODER <span>✦</span> PASIÓN <span>✦</span> MITO <span>✦</span>
+  DESEO <span>✦</span> PODER <span>✦</span> PASIÓN <span>✦</span> MITO <span>✦</span> DESEO <span>✦</span> PODER <span>✦</span> PASIÓN <span>✦</span> MITO <span>✦</span>
+</div></div>
+
+<section class="stats">
+  <div class="stat io"><div class="n" data-to="12">0<small>h</small></div><h4>Duración real.</h4><p>De la mañana a la última copa. Concentración Eau de Parfum.</p></div>
+  <div class="stat io"><div class="n" data-to="100">0<small>ml</small></div><h4>Cristal tallado.</h4><p>Greca griega en relieve que recorre cada cara del frasco.</p></div>
+  <div class="stat io"><div class="n" data-to="15">0<small>notas</small></div><h4>Una firma.</h4><p>Quince ingredientes en equilibrio entre frescura y oscuridad.</p></div>
+</section>
+
+<section class="detail" id="detalle">
+  <div class="pin">
+    <img id="zoomImg" src="assets/eros_01.webp" alt="Detalle de la greca en relieve del frasco" width="600" height="860">
+    <div class="copy"><div class="k">El frasco</div><h2>Tallado como<br>un templo.</h2><p>Laberinto de greca en relieve, medallón central y corona dorada en la tapa. Cada línea refleja la luz distinto.</p></div>
+  </div>
+</section>
+
+<section class="collection" id="coleccion">
+  <div class="bigname" id="bigname">EROS</div>
+  <div>
+    <div class="k">La familia Eros</div>
+    <h2 id="cname">Eros</h2>
+    <p class="desc" id="cdesc"></p>
+    <div class="swatches" id="swatches"></div>
+    <a class="btn fill" href="#comprar">Comprar</a><span class="price" id="cprice"></span>
+  </div>
+  <div class="show"><div class="halo"></div><img class="bottle" id="cbottle" src="assets/var_eros.webp" alt="" width="600" height="860"></div>
+</section>
+
+<section class="finale" id="comprar">
+  <div>
+    <h2 class="io">Desata tu<br><em>leyenda.</em></h2>
+    <p class="io">Envío gratis, muestra de regalo y grabado personalizado en cada frasco de 100 ml.</p>
+    <a class="btn fill io" href="#coleccion">Elegir mi fragancia</a>
+  </div>
+</section>
+
+<footer><span>© 2026 Concepto de campaña</span><span>Página de presentación — no afiliada a la marca</span></footer>
+
+<script>
+const N = 36, frames = [];
+const src = i => `assets/eros_${String(i + 1).padStart(2, '0')}.webp`;
+const V = [
+  {id:'eros', name:'Eros', bg:'#03191a', glow:'#19c2b8', sw:['#3fd1c4','#05393b'], desc:'El original. Menta, manzana verde y vainilla en el icónico cristal turquesa con greca.', price:'$89.990'},
+  {id:'flame', name:'Eros Flame', bg:'#1a0504', glow:'#e0371f', sw:['#ff6a4a','#4a0703'], desc:'Fuego en cristal. Naranja sanguina, pimienta negra y rosa para una pasión sin filtro.', price:'$94.990'},
+  {id:'femme', name:'Eros Pour Femme', bg:'#17140f', glow:'#e8dcc4', sw:['#ffffff','#9a9a9a'], desc:'Luz pura. Limón de Sicilia, jazmín sambac y madera de sándalo en cristal blanco.', price:'$92.990'},
+];
+
+// loader: preload all renders, show real progress
+const all = [...Array(N)].map((_, i) => src(i)).concat(V.map(v => `assets/var_${v.id}.webp`));
+let loaded = 0;
+all.forEach((u, i) => {
+  const im = new Image();
+  im.onload = im.onerror = () => {
+    loaded++;
+    const p = Math.round(loaded / all.length * 100);
+    lbar.style.width = p + '%'; lpct.textContent = p + '%';
+    if (loaded === all.length) setTimeout(() => { loader.classList.add('out'); document.body.classList.add('ready'); }, 400);
+  };
+  im.src = u;
+  if (i < N) frames.push(im);
+});
+const show = (img, f) => { img.src = frames[((Math.round(f) % N) + N) % N].src; };
+
+// hero: auto spin + drag to rotate + mouse parallax
+let angle = 0, vel = .12, drag = null;
+hero3d.addEventListener('pointerdown', e => { drag = e.clientX; vel = 0; hero3d.setPointerCapture(e.pointerId); });
+hero3d.addEventListener('pointermove', e => { if (drag === null) return; vel = (drag - e.clientX) * .5; angle += vel; drag = e.clientX; });
+hero3d.addEventListener('pointerup', () => { drag = null; });
+addEventListener('mousemove', e => {
+  const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+  hero3d.style.transform = `translate(${x * -20}px, ${y * -14}px)`;
+});
+(function spin() {
+  if (drag === null) { vel += (.12 - vel) * .03; angle += vel; }
+  show(heroImg, angle / 10);
+  requestAnimationFrame(spin);
+})();
+
+// gold dust
+const cv = dust, cx = cv.getContext('2d'); let P = [];
+function size() { cv.width = cv.offsetWidth * devicePixelRatio; cv.height = cv.offsetHeight * devicePixelRatio;
+  P = [...Array(70)].map(() => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: Math.random() * 1.8 + .4, s: Math.random() * .4 + .15, t: Math.random() * 6 })); }
+size(); addEventListener('resize', size);
+(function tick() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  for (const p of P) {
+    p.y -= p.s * devicePixelRatio; p.t += .02; if (p.y < -5) p.y = cv.height + 5;
+    cx.globalAlpha = .35 + Math.sin(p.t) * .3; cx.fillStyle = '#e8c77e';
+    cx.beginPath(); cx.arc(p.x + Math.sin(p.t) * 8, p.y, p.r * devicePixelRatio, 0, 7); cx.fill();
+  }
+  requestAnimationFrame(tick);
+})();
+
+// scroll: notes 360 scrub + detail zoom
+const notesEl = document.querySelector('.notes'), notes = [...document.querySelectorAll('.note')], detailEl = document.querySelector('.detail');
+const prog = el => { const r = el.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); };
+function onScroll() {
+  const p = prog(notesEl), r = notesEl.getBoundingClientRect(), inside = r.top < innerHeight * .3 && r.bottom > innerHeight * .7;
+  const step = Math.min(3, Math.floor(p * 4));
+  notes.forEach(n => n.classList.toggle('on', +n.dataset.i === step && inside));
+  show(spinImg, p * (N - 1));
+  deg.textContent = Math.round(p * 360) + '°';
+  ring.style.transform = `rotate(${p * 360}deg)`;
+  const d = prog(detailEl);
+  zoomImg.style.transform = `scale(${1 + d * 2.2}) translateY(${d * 12}%)`;
+  document.querySelector('.detail .copy').style.opacity = Math.min(1, d * 3);
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+// collection switcher
+const sw = document.getElementById('swatches');
+V.forEach((v, i) => {
+  const b = document.createElement('button');
+  b.className = 'swatch'; b.innerHTML = `<i style="background:linear-gradient(135deg,${v.sw[0]},${v.sw[1]})"></i>${v.name}`;
+  b.onclick = () => pick(i); sw.append(b);
+});
+let cur = V[0];
+const theme = v => { document.body.style.background = v.bg; document.documentElement.style.setProperty('--glow', v.glow); };
+// variant colours only while the collection is on screen
+new IntersectionObserver(([e]) => theme(e.isIntersecting ? cur : V[0]), { threshold: .35 }).observe(document.getElementById('coleccion'));
+function pick(i) {
+  const v = cur = V[i];
+  [...sw.children].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+  cbottle.classList.add('swap');
+  setTimeout(() => {
+    theme(v);
+    cbottle.src = `assets/var_${v.id}.webp`; cbottle.alt = 'Frasco ' + v.name;
+    cname.textContent = v.name; cdesc.textContent = v.desc; cprice.textContent = v.price + ' · 100 ml';
+    bigname.textContent = v.name.toUpperCase();
+    cbottle.classList.remove('swap');
+  }, 450);
+}
+pick(0);
+
+// reveal + counters
+const io = new IntersectionObserver((es, o) => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); o.unobserve(e.target);
+  const n = e.target.querySelector('.n'); if (!n) return;
+  const to = +n.dataset.to, unit = n.querySelector('small').outerHTML, t0 = performance.now();
+  (function f(t) { const k = Math.min(1, (t - t0) / 1600); n.innerHTML = Math.round(to * (1 - Math.pow(1 - k, 3))) + unit; if (k < 1) requestAnimationFrame(f); })(t0);
+}), { threshold: .3 });
+document.querySelectorAll('.io').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
